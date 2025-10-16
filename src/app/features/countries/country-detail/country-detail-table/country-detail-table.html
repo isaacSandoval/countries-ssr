@@ -1,0 +1,21 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>CCA3</th>
+        <th>Arms</th>
+        <th>Timezone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>{{ countryDetails()!.cca3 }}</th>
+        <td>
+          <img class="w-12" [src]="countryDetails()!.coatOfArms" alt="arms logo">
+        </td>
+        <td>{{ countryDetails()!.timezone }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

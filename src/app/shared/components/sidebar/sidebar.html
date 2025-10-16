@@ -1,0 +1,52 @@
+<div class="drawer lg:drawer-open">
+    <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content px-10 py-5">
+        <router-outlet />
+    </div>
+    <div class="drawer-side">
+
+        <div class="menu bg-base-200 min-h-full w-70 p-4">
+            <!-- Sidebar content here -->
+            <div class="sidebar-section mb-5">
+                <h2 class="text-2xl font-bold">
+                    Countries App
+                </h2>
+                <label class="input mt-5">
+                    <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"
+                            stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </g>
+                    </svg>
+                    <input type="search" class="grow" placeholder="Search" />
+                </label>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="text-sm text-state-200">Main menu</h3>
+                <button 
+                    [routerLink]="'/countries/by-name'"
+                    class="btn btn-wide mt-2"
+                    routerLinkActive="btn-neutral"    
+                >
+                    Search countries by name
+                </button>
+                <button 
+                    class="btn btn-wide mt-2"
+                    [routerLink]="'/countries/by-code'"
+                    routerLinkActive="btn-neutral"
+                >
+                    Search countries by code
+                </button>
+                <button 
+                    class="btn btn-wide mt-2"
+                    [routerLink]="'/countries/by-region'"
+                    routerLinkActive="btn-neutral"
+                >
+                    Search countries by region
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

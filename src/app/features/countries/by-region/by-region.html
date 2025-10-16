@@ -1,0 +1,22 @@
+<div>
+    <h2 class="text-3xl font-bold">Search Countries By Region</h2>
+
+    <input
+        #searchInput
+        class="input mt-5 mb-4"
+        type="text"
+        placeholder="Search by name"
+        (keyup.enter)="region.set(searchInput.value)"
+    />
+
+    @if (countriesResource.error() && countriesResource.value().length === 0) {
+        <div class="text-center">
+            <p>No se encontraron paises</p>
+        </div>
+    }
+
+    @if (countriesResource.hasValue() && countriesResource.value().length > 0) {
+        <app-countries-list [countries]="countriesResource.value()" />
+    }
+    
+</div>

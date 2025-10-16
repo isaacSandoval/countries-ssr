@@ -1,0 +1,38 @@
+<div>
+    <h2 class="text-3xl font-bold">Search Countries By Code</h2>
+
+    <input 
+        #searchInput 
+        class="input mt-5 mb-4" 
+        type="text" 
+        placeholder="Search by code"
+        (keyup.enter)="code.set(searchInput.value)"
+    />
+
+
+    @if (countriesResource.isLoading()) {
+        <p>Cargando...</p>
+    }
+
+    @if (countriesResource.hasValue()) {
+        <div class="grid grid-cols-4 gap-5">
+            @for (item of countriesResource.value(); track $index) {
+            <div class="card card-side bg-base-100 shadow-sm">
+                <figure>
+                    <img width="30" [src]="item.flags.svg" [alt]="item.name.common" />
+                </figure>
+                <div class="card-body">
+                    <h2 class="card-title text-center">{{ item.name.common }}</h2>
+                    <div class="card-actions justify-end">
+                        <button
+                            class="btn btn-warning"
+                            (click)="goToDetails()"
+                        >Ver mas</button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    }
+
+</div>

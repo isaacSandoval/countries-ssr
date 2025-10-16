@@ -1,0 +1,40 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th></th>
+        <th>Bandera</th>
+        <th>Name</th>
+        <th>Population</th>
+        <th>Region</th>
+        <th>Subregion</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row 1 -->
+      @for (country of countries(); track $index; let idx = $index) {
+        <tr>
+          <th>{{ idx + 1 }}</th>
+          <td>
+            <img class="w-10" [src]="country.flags.svg" [alt]="country.name.common">
+          </td>
+          <td>{{ country.name.common }}</td>
+          <td>
+            <div class="badge badge-soft badge-warning">{{ country.population | number }}</div>
+          </td>
+          <td>{{ (country.region) ? country.region : '-' }}</td>
+          <td>{{ (country.subregion) ? country.subregion : '-'  }}</td>
+          <td>
+            <button
+              class="btn btn-soft btn-warning"
+              (click)="goToDetails(country.cca2)"
+              >Ver mas información</button>
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+</div>
